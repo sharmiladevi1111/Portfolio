@@ -1,0 +1,123 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block content %}
+
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <div class="hero-kicker">$ status --available-for-work</div>
+        <h1 class="hero-title">Hi, I'm {{ profile.full_name|default:"Sharmila Devi S" }} —<br><span class="accent">{{ profile.title|default:"Python Full Stack Developer" }}</span></h1>
+        <p class="hero-desc">{{ profile.short_bio|default:profile.tagline }}</p>
+        <div class="hero-actions">
+          <a href="{% url 'core:projects' %}" class="btn-primary-amber">View Projects</a>
+          <a href="{% url 'core:contact' %}" class="btn-outline-paper">Get In Touch</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">6</div>
+            <div class="hero-stat-label">Deployed Projects</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">2+ yrs</div>
+            <div class="hero-stat-label">Industry Experience</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">MCA</div>
+            <div class="hero-stat-label">Anna University '15</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">sharmila@portfolio: ~</span>
+          </div>
+          <div class="terminal-body" id="terminal-typed" data-script='[
+            {"type":"cmd","text":"whoami"},
+            {"type":"comment","text":"Sharmila Devi S — Python Full Stack Developer","pause":300},
+            {"type":"cmd","text":"git log --oneline -1"},
+            {"type":"comment","text":"return from career break — shipped 6 projects","pause":300},
+            {"type":"cmd","text":"cat skills.txt"},
+            {"type":"comment","text":"Python · Django · React · Bootstrap · SQL","pause":300},
+            {"type":"cmd","text":"./deploy.sh --target render"},
+            {"type":"comment","text":"✓ build passed · ✓ tests green · ✓ live","pause":300}
+          ]'></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container">
+    <span class="eyebrow">Toolbox</span>
+    <h2 class="section-title on-dark">What I build with</h2>
+    <p class="section-lede on-dark mb-5">A practical, deployment-ready stack — from pixel-perfect front ends to Django-powered backends.</p>
+    <div class="row g-4">
+      {% for cat in skill_categories %}
+      <div class="col-md-6 col-lg-3">
+        <div class="skill-card">
+          <h5>{{ cat.name }}</h5>
+          {% for skill in cat.skills.all %}
+          <div class="skill-row">
+            <div class="skill-row-top"><span>{{ skill.name }}</span><span>{{ skill.proficiency }}%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="{{ skill.proficiency }}%"></div></div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-5">
+      <div>
+        <span class="eyebrow">Selected work</span>
+        <h2 class="section-title">Featured projects</h2>
+      </div>
+      <a href="{% url 'core:projects' %}" class="btn btn-outline-dark rounded-pill px-4">See all 6 projects <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-4">
+      {% for project in featured_projects %}
+      <div class="col-md-6 col-lg-4">
+        <div class="project-card">
+          <div class="project-emoji">{{ project.cover_emoji }}</div>
+          <div class="project-title">{{ project.title }}</div>
+          <div class="project-tagline">{{ project.tagline }}</div>
+          <div>
+            {% for tech in project.tech_list %}<span class="tech-pill">{{ tech }}</span>{% endfor %}
+          </div>
+          <div class="project-links">
+            {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" rel="noopener"><i class="bi bi-github"></i> Code</a>{% endif %}
+            {% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Live</a>{% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <span class="eyebrow">Let's build something</span>
+        <h2 class="section-title on-dark">Have a role or project in mind?</h2>
+        <p class="section-lede on-dark">I'm actively looking for a Web Developer role where I can grow, ship real features, and contribute to a team from day one. Or just ask my AI assistant — it's in the corner of your screen.</p>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        <a href="{% url 'core:contact' %}" class="btn-primary-amber">Start a Conversation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

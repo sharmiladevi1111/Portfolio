@@ -1,0 +1,39 @@
+{% extends "core/base.html" %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Portfolio</span>
+    <h1 class="section-title on-dark">Projects I've shipped</h1>
+    <p class="section-lede on-dark mt-2">Six full-stack and front-end builds, from Figma-to-code translations to Django-powered booking systems — all deployed live.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      {% for project in projects %}
+      <div class="col-md-6 col-lg-4">
+        <div class="project-card">
+          <div class="d-flex justify-content-between align-items-start">
+            <div class="project-emoji">{{ project.cover_emoji }}</div>
+            {% if project.live_url %}<span class="badge-live">Live</span>{% endif %}
+          </div>
+          <div class="project-title mt-2">{{ project.title }}</div>
+          <div class="project-tagline">{{ project.tagline }}</div>
+          <div>
+            {% for tech in project.tech_list %}<span class="tech-pill">{{ tech }}</span>{% endfor %}
+          </div>
+          <div class="project-links">
+            <a href="{% url 'core:project_detail' project.slug %}"><i class="bi bi-arrow-up-right-circle"></i> Details</a>
+            {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" rel="noopener"><i class="bi bi-github"></i> Code</a>{% endif %}
+            {% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Live</a>{% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

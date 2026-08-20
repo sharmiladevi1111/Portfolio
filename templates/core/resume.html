@@ -1,0 +1,77 @@
+{% extends "core/base.html" %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Resume</span>
+    <h1 class="section-title on-dark">{{ profile.full_name }}</h1>
+    <p class="section-lede on-dark mt-2">{{ profile.title }}</p>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="resume-download-bar">
+      <div>
+        <h5 class="mb-1" style="color: var(--paper);">Want the full document?</h5>
+        <p class="mb-0" style="color: var(--muted);">Download a copy of my resume as a PDF.</p>
+      </div>
+      {% if profile.resume_file %}
+        <a href="{{ profile.resume_file.url }}" class="btn-primary-amber" download><i class="bi bi-download"></i> Download Resume</a>
+      {% else %}
+        <a href="{% url 'core:contact' %}" class="btn-primary-amber"><i class="bi bi-envelope"></i> Request Resume PDF</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-7">
+        <h5 class="mb-4">Work Experience</h5>
+        <div class="timeline">
+          {% for exp in experiences %}
+          <div class="timeline-item">
+            <div class="timeline-dot" style="border-color: var(--slate);"></div>
+            <div class="timeline-role" style="color: var(--slate);">{{ exp.role }} &middot; {{ exp.company }}</div>
+            <div class="timeline-meta" style="color: var(--amber);">{{ exp.start_date }} — {{ exp.end_date }}</div>
+            <div class="timeline-desc" style="color: var(--muted-2);">{{ exp.description }}</div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <h5 class="mb-4 mt-5">Education</h5>
+        <div class="timeline">
+          {% for ed in educations %}
+          <div class="timeline-item">
+            <div class="timeline-dot" style="border-color: var(--slate);"></div>
+            <div class="timeline-role" style="color: var(--slate);">{{ ed.degree }}</div>
+            <div class="timeline-meta" style="color: var(--amber);">{{ ed.institution }} &middot; {{ ed.year }}{% if ed.percentage %} &middot; {{ ed.percentage }}{% endif %}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <h5 class="mb-4">Skills</h5>
+        {% for cat in skill_categories %}
+        <div class="mb-4">
+          <div class="fw-semibold mb-2" style="font-family: var(--font-mono); font-size:0.8rem; color: var(--amber); text-transform:uppercase; letter-spacing:0.06em;">{{ cat.name }}</div>
+          <div>{% for skill in cat.skills.all %}<span class="tech-pill">{{ skill.name }}</span>{% endfor %}</div>
+        </div>
+        {% endfor %}
+
+        <h5 class="mb-3 mt-4">Contact details</h5>
+        <ul class="list-unstyled" style="color: var(--muted-2);">
+          <li class="mb-2"><i class="bi bi-envelope me-2"></i>{{ profile.email }}</li>
+          {% if profile.phone %}<li class="mb-2"><i class="bi bi-telephone me-2"></i>{{ profile.phone }}</li>{% endif %}
+          {% if profile.location %}<li class="mb-2"><i class="bi bi-geo-alt me-2"></i>{{ profile.location }}</li>{% endif %}
+          {% if profile.github_url %}<li class="mb-2"><i class="bi bi-github me-2"></i><a href="{{ profile.github_url }}" target="_blank" rel="noopener">{{ profile.github_url }}</a></li>{% endif %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

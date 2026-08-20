@@ -1,0 +1,84 @@
+{% extends "core/base.html" %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Contact</span>
+    <h1 class="section-title on-dark">Let's work together</h1>
+    <p class="section-lede on-dark mt-2">Have an opening, a project, or a question? Send a message — or ask the AI assistant in the corner.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="bi bi-envelope-fill"></i></div>
+          <div>
+            <div class="fw-semibold">Email</div>
+            <div style="color: var(--muted-2);">{{ profile.email }}</div>
+          </div>
+        </div>
+        {% if profile.phone %}
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="bi bi-telephone-fill"></i></div>
+          <div>
+            <div class="fw-semibold">Phone</div>
+            <div style="color: var(--muted-2);">{{ profile.phone }}</div>
+          </div>
+        </div>
+        {% endif %}
+        {% if profile.location %}
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <div>
+            <div class="fw-semibold">Location</div>
+            <div style="color: var(--muted-2);">{{ profile.location }}</div>
+          </div>
+        </div>
+        {% endif %}
+        {% if profile.github_url %}
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="bi bi-github"></i></div>
+          <div>
+            <div class="fw-semibold">GitHub</div>
+            <div style="color: var(--muted-2);"><a href="{{ profile.github_url }}" target="_blank" rel="noopener" style="color: var(--muted-2);">{{ profile.github_url }}</a></div>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="col-lg-7">
+        <div class="contact-card">
+          <form method="post" novalidate>
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="{{ form.name.id_for_label }}">Name</label>
+                {{ form.name }}
+              </div>
+              <div class="col-md-6">
+                <label for="{{ form.email.id_for_label }}">Email</label>
+                {{ form.email }}
+              </div>
+              <div class="col-12">
+                <label for="{{ form.subject.id_for_label }}">Subject</label>
+                {{ form.subject }}
+              </div>
+              <div class="col-12">
+                <label for="{{ form.message.id_for_label }}">Message</label>
+                {{ form.message }}
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn-primary-amber w-100">Send Message</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

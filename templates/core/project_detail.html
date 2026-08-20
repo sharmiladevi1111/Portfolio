@@ -1,0 +1,57 @@
+{% extends "core/base.html" %}
+{% block title %}{{ project.title }} · {{ profile.full_name }}{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <a href="{% url 'core:projects' %}" class="text-decoration-none" style="color: var(--amber); font-family: var(--font-mono); font-size: 0.85rem;"><i class="bi bi-arrow-left"></i> All projects</a>
+    <div class="d-flex align-items-center gap-3 mt-3">
+      <div class="project-emoji" style="font-size:2.4rem; width:72px; height:72px;">{{ project.cover_emoji }}</div>
+      <div>
+        <h1 class="section-title on-dark mb-1">{{ project.title }}</h1>
+        <p class="section-lede on-dark mb-0">{{ project.tagline }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-8">
+        <h5 class="mb-3">Overview</h5>
+        <p style="color: var(--muted-2); line-height: 1.8;">{{ project.description }}</p>
+      </div>
+      <div class="col-lg-4">
+        <div class="project-card">
+          <h6 class="mb-3">Tech stack</h6>
+          <div class="mb-4">{% for tech in project.tech_list %}<span class="tech-pill">{{ tech }}</span>{% endfor %}</div>
+          <div class="d-grid gap-2">
+            {% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" rel="noopener" class="btn-primary-amber text-center">View Live Demo</a>{% endif %}
+            {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" rel="noopener" class="btn btn-outline-dark rounded-pill text-center"><i class="bi bi-github"></i> View Source</a>{% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% if other_projects %}
+    <hr class="my-5">
+    <h5 class="mb-4">More projects</h5>
+    <div class="row g-4">
+      {% for p in other_projects %}
+      <div class="col-md-4">
+        <a href="{% url 'core:project_detail' p.slug %}" class="text-decoration-none">
+          <div class="project-card">
+            <div class="project-emoji">{{ p.cover_emoji }}</div>
+            <div class="project-title">{{ p.title }}</div>
+            <div class="project-tagline">{{ p.tagline }}</div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}
